@@ -69,7 +69,7 @@ views:
   icon: mdi:radiator
   type: sections
   max_columns: 4
-  badges: &id001
+  badges: &id002
   - type: entity
     entity: weather.forecast_home
     show_name: false
@@ -131,7 +131,7 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/energie
   - type: grid
-    column_span: 2
+    column_span: 4
     cards:
     - type: heading
       heading: Mode maison
@@ -141,146 +141,144 @@ views:
         entity: sensor.mode_maison
         show_state: true
         show_icon: false
-    - type: custom:button-card
-      template: choix_lens
-      entity: input_select.radiateurs_intuis_set_mode
-      name: Programme
-      icon: mdi:calendar-sync
-      variables:
-        option: Home
-      tap_action:
-        action: perform-action
-        perform_action: input_select.select_option
-        target:
-          entity_id: input_select.radiateurs_intuis_set_mode
-        data:
+    - type: horizontal-stack
+      cards:
+      - type: custom:button-card
+        template: choix_lens
+        entity: input_select.radiateurs_intuis_set_mode
+        name: Programme
+        icon: mdi:calendar-sync
+        variables:
           option: Home
-      grid_options:
-        columns: 3
-    - type: custom:button-card
-      template: choix_lens
-      entity: input_select.radiateurs_intuis_set_mode
-      name: Absent
-      icon: mdi:home-export-outline
-      variables:
-        option: Away
-      tap_action:
-        action: perform-action
-        perform_action: input_select.select_option
-        target:
-          entity_id: input_select.radiateurs_intuis_set_mode
-        data:
+        tap_action:
+          action: perform-action
+          perform_action: input_select.select_option
+          target:
+            entity_id: input_select.radiateurs_intuis_set_mode
+          data:
+            option: Home
+      - type: custom:button-card
+        template: choix_lens
+        entity: input_select.radiateurs_intuis_set_mode
+        name: Absent
+        icon: mdi:home-export-outline
+        variables:
           option: Away
-      grid_options:
-        columns: 3
-    - type: custom:button-card
-      template: choix_lens
-      entity: input_select.radiateurs_intuis_set_mode
-      name: Hors-gel
-      icon: mdi:snowflake-thermometer
-      variables:
-        option: Hors Gel
-      tap_action:
-        action: perform-action
-        perform_action: input_select.select_option
-        target:
-          entity_id: input_select.radiateurs_intuis_set_mode
-        data:
+        tap_action:
+          action: perform-action
+          perform_action: input_select.select_option
+          target:
+            entity_id: input_select.radiateurs_intuis_set_mode
+          data:
+            option: Away
+      - type: custom:button-card
+        template: choix_lens
+        entity: input_select.radiateurs_intuis_set_mode
+        name: Hors-gel
+        icon: mdi:snowflake-thermometer
+        variables:
           option: Hors Gel
-      grid_options:
-        columns: 3
-    - type: custom:button-card
-      template: choix_lens
-      entity: input_select.radiateurs_intuis_set_mode
-      name: Arrêt
-      icon: mdi:power
-      variables:
-        option: 'Off'
-      tap_action:
-        action: perform-action
-        perform_action: input_select.select_option
-        target:
-          entity_id: input_select.radiateurs_intuis_set_mode
-        data:
+        tap_action:
+          action: perform-action
+          perform_action: input_select.select_option
+          target:
+            entity_id: input_select.radiateurs_intuis_set_mode
+          data:
+            option: Hors Gel
+      - type: custom:button-card
+        template: choix_lens
+        entity: input_select.radiateurs_intuis_set_mode
+        name: Arrêt
+        icon: mdi:power
+        variables:
           option: 'Off'
-      grid_options:
-        columns: 3
+        tap_action:
+          action: perform-action
+          perform_action: input_select.select_option
+          target:
+            entity_id: input_select.radiateurs_intuis_set_mode
+          data:
+            option: 'Off'
+      grid_options: &id001
+        columns: full
     - type: tile
       entity: input_datetime.away_until_date
       name: Absent jusqu'au — à régler avant « Absent »
       icon: mdi:calendar-clock
       grid_options:
-        columns: 12
+        columns: 24
+    - type: custom:button-card
+      template: bascule_lens
+      entity: switch.prise_cheminee_socket_1
+      name: Soufflante cheminée
+      icon: mdi:fireplace
+      grid_options:
+        columns: 24
   - type: grid
-    column_span: 2
+    column_span: 4
     cards:
     - type: heading
       heading: Planning
       icon: mdi:calendar-check
-    - type: custom:button-card
-      template: choix_lens
-      entity: input_select.liste_des_plannings_nr
-      name: Absent semaine
-      icon: mdi:briefcase-clock
-      variables:
-        option: Absent Semaine
-      tap_action:
-        action: perform-action
-        perform_action: input_select.select_option
-        target:
-          entity_id: input_select.liste_des_plannings_nr
-        data:
+    - type: horizontal-stack
+      cards:
+      - type: custom:button-card
+        template: choix_lens
+        entity: input_select.liste_des_plannings_nr
+        name: Absent semaine
+        icon: mdi:briefcase-clock
+        variables:
           option: Absent Semaine
-      grid_options:
-        columns: 6
-    - type: custom:button-card
-      template: choix_lens
-      entity: input_select.liste_des_plannings_nr
-      name: À la maison — toutes pièces
-      icon: mdi:home-heart
-      variables:
-        option: A La Maison Toutes Pièces
-      tap_action:
-        action: perform-action
-        perform_action: input_select.select_option
-        target:
-          entity_id: input_select.liste_des_plannings_nr
-        data:
+        tap_action:
+          action: perform-action
+          perform_action: input_select.select_option
+          target:
+            entity_id: input_select.liste_des_plannings_nr
+          data:
+            option: Absent Semaine
+      - type: custom:button-card
+        template: choix_lens
+        entity: input_select.liste_des_plannings_nr
+        name: À la maison — toutes pièces
+        icon: mdi:home-heart
+        variables:
           option: A La Maison Toutes Pièces
-      grid_options:
-        columns: 6
-    - type: custom:button-card
-      template: choix_lens
-      entity: input_select.liste_des_plannings_nr
-      name: À la maison — haut
-      icon: mdi:home-floor-2
-      variables:
-        option: A La Maison Haut
-      tap_action:
-        action: perform-action
-        perform_action: input_select.select_option
-        target:
-          entity_id: input_select.liste_des_plannings_nr
-        data:
+        tap_action:
+          action: perform-action
+          perform_action: input_select.select_option
+          target:
+            entity_id: input_select.liste_des_plannings_nr
+          data:
+            option: A La Maison Toutes Pièces
+      - type: custom:button-card
+        template: choix_lens
+        entity: input_select.liste_des_plannings_nr
+        name: À la maison — haut
+        icon: mdi:home-floor-2
+        variables:
           option: A La Maison Haut
-      grid_options:
-        columns: 6
-    - type: custom:button-card
-      template: choix_lens
-      entity: input_select.liste_des_plannings_nr
-      name: Pas utilisé
-      icon: mdi:home-off-outline
-      variables:
-        option: 'Pas Utilisé '
-      tap_action:
-        action: perform-action
-        perform_action: input_select.select_option
-        target:
-          entity_id: input_select.liste_des_plannings_nr
-        data:
+        tap_action:
+          action: perform-action
+          perform_action: input_select.select_option
+          target:
+            entity_id: input_select.liste_des_plannings_nr
+          data:
+            option: A La Maison Haut
+      - type: custom:button-card
+        template: choix_lens
+        entity: input_select.liste_des_plannings_nr
+        name: Pas utilisé
+        icon: mdi:home-off-outline
+        variables:
           option: 'Pas Utilisé '
-      grid_options:
-        columns: 6
+        tap_action:
+          action: perform-action
+          perform_action: input_select.select_option
+          target:
+            entity_id: input_select.liste_des_plannings_nr
+          data:
+            option: 'Pas Utilisé '
+      grid_options: *id001
   - type: grid
     column_span: 4
     visibility:
@@ -329,7 +327,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_salon_2
@@ -340,7 +338,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_salle_a_manger_cuisine
@@ -351,7 +349,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_cuisine_2
@@ -362,7 +360,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_chambre_parents_2
@@ -373,7 +371,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_chambre_filles
@@ -384,7 +382,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_chambre_d_amis_2
@@ -395,7 +393,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_salle_de_bain_parents_2
@@ -406,7 +404,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_salle_de_bain_filles_2
@@ -417,7 +415,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_toilettes_visiteurs_2
@@ -428,7 +426,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.fenetre_ouverte_entree_2
@@ -439,7 +437,7 @@ views:
       icon: mdi:window-open-variant
       color: red
       grid_options:
-        columns: 3
+        columns: 12
       visibility:
       - condition: state
         entity: binary_sensor.nodered_49266288c9a62c61_2
@@ -454,20 +452,18 @@ views:
         target:
           entity_id: input_button.ack_windows_open
       grid_options:
-        columns: 3
+        columns: 12
         rows: 1
   - type: grid
+    column_span: 4
     cards:
+    - type: heading
+      heading: Radiateurs
+      icon: mdi:radiator
     - type: heading
       heading: Séjour
       icon: mdi:sofa
-    - type: custom:button-card
-      template: bascule_lens
-      entity: switch.prise_cheminee_socket_1
-      name: Soufflante cheminée
-      icon: mdi:fireplace
-      grid_options:
-        columns: 12
+      heading_style: subtitle
     - type: thermostat
       entity: climate.thermostat_salon
       name: Salon
@@ -504,11 +500,10 @@ views:
         - 'off'
       grid_options:
         columns: 12
-  - type: grid
-    cards:
     - type: heading
       heading: Chambres
       icon: mdi:bed
+      heading_style: subtitle
     - type: thermostat
       entity: climate.thermostat_chambre_parents
       name: Chambre parents
@@ -545,11 +540,10 @@ views:
         - 'off'
       grid_options:
         columns: 12
-  - type: grid
-    cards:
     - type: heading
       heading: Salles d'eau
       icon: mdi:shower
+      heading_style: subtitle
     - type: thermostat
       entity: climate.thermostat_sdb_parents
       name: SdB parents
@@ -586,11 +580,10 @@ views:
         - 'off'
       grid_options:
         columns: 12
-  - type: grid
-    cards:
     - type: heading
       heading: Circulation
       icon: mdi:door
+      heading_style: subtitle
     - type: thermostat
       entity: climate.thermostat_entree
       name: Entrée
@@ -620,7 +613,7 @@ views:
   icon: mdi:water-boiler
   type: sections
   max_columns: 4
-  badges: *id001
+  badges: *id002
   sections:
   - type: grid
     column_span: 4
@@ -791,32 +784,32 @@ views:
       icon: mdi:bacteria-outline
       grid_options:
         columns: 6
-      tap_action: &id002
+      tap_action: &id003
         action: more-info
-      icon_tap_action: &id003
+      icon_tap_action: &id004
         action: none
     - type: tile
       entity: input_datetime.chauffe_eau_off_at
       name: Fin de cycle prévue
       grid_options:
         columns: 6
-      tap_action: *id002
-      icon_tap_action: *id003
+      tap_action: *id003
+      icon_tap_action: *id004
     - type: tile
       entity: input_datetime.chauffe_eau_eau_chaude_le
       name: Dernière eau ≥ 40 °C
       grid_options:
         columns: 6
-      tap_action: *id002
-      icon_tap_action: *id003
+      tap_action: *id003
+      icon_tap_action: *id004
     - type: tile
       entity: switch.compteur_switch_chauffe_eau
       name: Relais (lecture seule)
       icon: mdi:flash
       grid_options:
         columns: 6
-      tap_action: *id002
-      icon_tap_action: *id003
+      tap_action: *id003
+      icon_tap_action: *id004
   - type: grid
     column_span: 4
     cards:
@@ -837,7 +830,7 @@ views:
   icon: mdi:music
   type: sections
   max_columns: 4
-  badges: *id001
+  badges: *id002
   sections:
   - type: grid
     column_span: 4
@@ -889,558 +882,543 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/energie
   - type: grid
-    column_span: 2
+    column_span: 4
     cards:
     - type: heading
       heading: Salon — TV, ampli et Apple TV
       icon: mdi:television
-    - type: button
-      name: Regarder l'Apple TV
-      icon: mdi:apple
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: script.regarder_apple_tv
-      grid_options:
-        columns: 6
-    - type: button
-      name: Éteindre le salon
-      icon: mdi:power
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: script.eteindre_salon
-      hold_action:
-        action: none
-      grid_options:
-        columns: 6
-    - type: custom:button-card
-      entity: media_player.apple_tv_salon
-      name: Blue TV
-      icon: mdi:television-play
-      show_name: true
-      show_icon: true
-      show_state: false
-      layout: vertical
-      tap_action:
-        action: perform-action
-        perform_action: script.lancer_app_apple_tv
-        data:
-          app: ^blue ?tv
-      hold_action:
-        action: none
-      state:
-      - operator: template
-        value: '[[[ const ko = [''off'', ''standby'', ''unavailable'', ''unknown''].includes(entity.state); const
-          a = entity.attributes, re = new RegExp("^blue ?tv", ''i''); return !ko && [a.app_name, a.source, a.app_id].some(v
-          => re.test(String(v || ''''))); ]]]'
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Regarder l'Apple TV
+        icon: mdi:apple
+        show_state: false
+        tap_action:
+          action: perform-action
+          perform_action: script.regarder_apple_tv
+      - type: button
+        name: Éteindre le salon
+        icon: mdi:power
+        show_state: false
+        tap_action:
+          action: perform-action
+          perform_action: script.eteindre_salon
+        hold_action:
+          action: none
+      - type: custom:button-card
+        entity: media_player.apple_tv_salon
+        name: Blue TV
+        icon: mdi:television-play
+        show_name: true
+        show_icon: true
+        show_state: false
+        layout: vertical
+        tap_action:
+          action: perform-action
+          perform_action: script.lancer_app_apple_tv
+          data:
+            app: ^blue ?tv
+        hold_action:
+          action: none
+        state:
+        - operator: template
+          value: '[[[ const ko = [''off'', ''standby'', ''unavailable'', ''unknown''].includes(entity.state); const
+            a = entity.attributes, re = new RegExp("^blue ?tv", ''i''); return !ko && [a.app_name, a.source, a.app_id].some(v
+            => re.test(String(v || ''''))); ]]]'
+          styles:
+            card:
+            - background-color: var(--primary-color)
+            icon:
+            - color: var(--text-primary-color)
+            name:
+            - color: var(--text-primary-color)
         styles:
           card:
-          - background-color: var(--primary-color)
+          - height: 96px
+          - padding: 8px
+          - border-radius: 16px
           icon:
-          - color: var(--text-primary-color)
+          - width: 36px
+          - color: var(--primary-color)
           name:
-          - color: var(--text-primary-color)
-      styles:
-        card:
-        - height: 96px
-        - padding: 8px
-        - border-radius: 16px
-        icon:
-        - width: 36px
-        - color: var(--primary-color)
-        name:
-        - font-size: 14px
-      grid_options:
-        columns: 6
-    - type: custom:button-card
-      entity: media_player.apple_tv_salon
-      name: Netflix
-      icon: mdi:netflix
-      show_name: true
-      show_icon: true
-      show_state: false
-      layout: vertical
-      tap_action:
-        action: perform-action
-        perform_action: script.lancer_app_apple_tv
-        data:
-          app: netflix
-      hold_action:
-        action: none
-      state:
-      - operator: template
-        value: '[[[ const ko = [''off'', ''standby'', ''unavailable'', ''unknown''].includes(entity.state); const
-          a = entity.attributes, re = new RegExp("netflix", ''i''); return !ko && [a.app_name, a.source, a.app_id].some(v
-          => re.test(String(v || ''''))); ]]]'
+          - font-size: 14px
+      - type: custom:button-card
+        entity: media_player.apple_tv_salon
+        name: Netflix
+        icon: mdi:netflix
+        show_name: true
+        show_icon: true
+        show_state: false
+        layout: vertical
+        tap_action:
+          action: perform-action
+          perform_action: script.lancer_app_apple_tv
+          data:
+            app: netflix
+        hold_action:
+          action: none
+        state:
+        - operator: template
+          value: '[[[ const ko = [''off'', ''standby'', ''unavailable'', ''unknown''].includes(entity.state); const
+            a = entity.attributes, re = new RegExp("netflix", ''i''); return !ko && [a.app_name, a.source, a.app_id].some(v
+            => re.test(String(v || ''''))); ]]]'
+          styles:
+            card:
+            - background-color: var(--primary-color)
+            icon:
+            - color: var(--text-primary-color)
+            name:
+            - color: var(--text-primary-color)
         styles:
           card:
-          - background-color: var(--primary-color)
+          - height: 96px
+          - padding: 8px
+          - border-radius: 16px
           icon:
-          - color: var(--text-primary-color)
+          - width: 36px
+          - color: var(--primary-color)
           name:
-          - color: var(--text-primary-color)
-      styles:
-        card:
-        - height: 96px
-        - padding: 8px
-        - border-radius: 16px
-        icon:
-        - width: 36px
-        - color: var(--primary-color)
-        name:
-        - font-size: 14px
+          - font-size: 14px
+      grid_options: *id001
+    - type: vertical-stack
+      cards:
+      - type: media-control
+        entity: media_player.marantz
+        name: Ampli Marantz
+      - type: horizontal-stack
+        cards:
+        - show_name: true
+          show_icon: true
+          type: button
+          name: Volume −
+          icon: mdi:volume-minus
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: media_player.volume_down
+            target:
+              entity_id: media_player.marantz
+          hold_action:
+            action: none
+        - type: custom:button-card
+          entity: media_player.marantz
+          show_name: true
+          show_icon: true
+          name: '[[[ return entity.attributes.volume_level == null ? ''Volume'' : Math.round(entity.attributes.volume_level
+            * 100) + '' %''; ]]]'
+          icon: '[[[ return entity.attributes.is_volume_muted ? ''mdi:volume-off'' : ''mdi:volume-high''; ]]]'
+          tap_action:
+            action: perform-action
+            perform_action: media_player.volume_mute
+            target:
+              entity_id: media_player.marantz
+            data:
+              is_volume_muted: '[[[ return !entity.attributes.is_volume_muted; ]]]'
+          hold_action:
+            action: none
+        - show_name: true
+          show_icon: true
+          type: button
+          name: Volume +
+          icon: mdi:volume-plus
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: media_player.volume_up
+            target:
+              entity_id: media_player.marantz
+          hold_action:
+            action: none
+      - type: horizontal-stack
+        cards:
+        - type: custom:button-card
+          entity: media_player.marantz
+          name: Apple TV
+          icon: mdi:apple
+          tap_action:
+            action: perform-action
+            perform_action: media_player.select_source
+            target:
+              entity_id: media_player.marantz
+            data:
+              source: CBL/SAT
+          state:
+          - operator: template
+            value: '[[[ return entity.attributes.source === ''CBL/SAT''; ]]]'
+            styles:
+              card:
+              - background-color: var(--primary-color)
+              - color: var(--text-primary-color)
+          styles:
+            card:
+            - height: 80px
+            - padding: 8px
+            - border-radius: 14px
+            icon:
+            - width: 32px
+            name:
+            - font-size: 11px
+        - type: custom:button-card
+          entity: media_player.marantz
+          name: Son TV
+          icon: mdi:television-classic
+          tap_action:
+            action: perform-action
+            perform_action: media_player.select_source
+            target:
+              entity_id: media_player.marantz
+            data:
+              source: TV AUDIO
+          state:
+          - operator: template
+            value: '[[[ return entity.attributes.source === ''TV AUDIO''; ]]]'
+            styles:
+              card:
+              - background-color: var(--primary-color)
+              - color: var(--text-primary-color)
+          styles:
+            card:
+            - height: 80px
+            - padding: 8px
+            - border-radius: 14px
+            icon:
+            - width: 32px
+            name:
+            - font-size: 11px
+        - type: custom:button-card
+          entity: media_player.marantz
+          name: Radio Internet
+          icon: mdi:radio
+          tap_action:
+            action: perform-action
+            perform_action: media_player.select_source
+            target:
+              entity_id: media_player.marantz
+            data:
+              source: Internet Radio
+          state:
+          - operator: template
+            value: '[[[ return entity.attributes.source === ''Internet Radio''; ]]]'
+            styles:
+              card:
+              - background-color: var(--primary-color)
+              - color: var(--text-primary-color)
+          styles:
+            card:
+            - height: 80px
+            - padding: 8px
+            - border-radius: 14px
+            icon:
+            - width: 32px
+            name:
+            - font-size: 11px
       grid_options:
-        columns: 6
-    - type: media-control
-      entity: media_player.marantz
-      name: Ampli Marantz
+        columns: 24
+    - type: vertical-stack
+      cards:
+      - type: media-control
+        entity: media_player.apple_tv_salon
+      - type: horizontal-stack
+        cards:
+        - type: button
+          name: Menu
+          icon: mdi:arrow-u-left-top
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: remote.send_command
+            target:
+              entity_id: remote.apple_tv_salon
+            data:
+              command: menu
+          hold_action:
+            action: none
+        - type: button
+          name: Haut
+          icon: mdi:chevron-up
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: remote.send_command
+            target:
+              entity_id: remote.apple_tv_salon
+            data:
+              command: up
+          hold_action:
+            action: none
+        - type: button
+          name: Accueil
+          icon: mdi:home
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: remote.send_command
+            target:
+              entity_id: remote.apple_tv_salon
+            data:
+              command: home
+          hold_action:
+            action: none
+      - type: horizontal-stack
+        cards:
+        - type: button
+          name: Gauche
+          icon: mdi:chevron-left
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: remote.send_command
+            target:
+              entity_id: remote.apple_tv_salon
+            data:
+              command: left
+          hold_action:
+            action: none
+        - type: button
+          name: OK
+          icon: mdi:circle-medium
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: remote.send_command
+            target:
+              entity_id: remote.apple_tv_salon
+            data:
+              command: select
+          hold_action:
+            action: none
+        - type: button
+          name: Droite
+          icon: mdi:chevron-right
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: remote.send_command
+            target:
+              entity_id: remote.apple_tv_salon
+            data:
+              command: right
+          hold_action:
+            action: none
+      - type: horizontal-stack
+        cards:
+        - type: button
+          name: Lecture
+          icon: mdi:play-pause
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: remote.send_command
+            target:
+              entity_id: remote.apple_tv_salon
+            data:
+              command: play_pause
+          hold_action:
+            action: none
+        - type: button
+          name: Bas
+          icon: mdi:chevron-down
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: remote.send_command
+            target:
+              entity_id: remote.apple_tv_salon
+            data:
+              command: down
+          hold_action:
+            action: none
+        - type: button
+          name: Recul 10 s
+          icon: mdi:rewind-10
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: remote.send_command
+            target:
+              entity_id: remote.apple_tv_salon
+            data:
+              command: skip_backward
+          hold_action:
+            action: none
       grid_options:
-        columns: 12
-    - show_name: true
-      show_icon: true
-      type: button
-      name: Volume −
-      icon: mdi:volume-minus
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: media_player.volume_down
-        target:
-          entity_id: media_player.marantz
-      hold_action:
-        action: none
-      grid_options:
-        columns: 4
-    - type: custom:button-card
-      entity: media_player.marantz
-      show_name: true
-      show_icon: true
-      name: '[[[ return entity.attributes.volume_level == null ? ''Volume'' : Math.round(entity.attributes.volume_level
-        * 100) + '' %''; ]]]'
-      icon: '[[[ return entity.attributes.is_volume_muted ? ''mdi:volume-off'' : ''mdi:volume-high''; ]]]'
-      tap_action:
-        action: perform-action
-        perform_action: media_player.volume_mute
-        target:
-          entity_id: media_player.marantz
-        data:
-          is_volume_muted: '[[[ return !entity.attributes.is_volume_muted; ]]]'
-      hold_action:
-        action: none
-      grid_options:
-        columns: 4
-    - show_name: true
-      show_icon: true
-      type: button
-      name: Volume +
-      icon: mdi:volume-plus
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: media_player.volume_up
-        target:
-          entity_id: media_player.marantz
-      hold_action:
-        action: none
-      grid_options:
-        columns: 4
-    - type: custom:button-card
-      entity: media_player.marantz
-      name: Apple TV
-      icon: mdi:apple
-      tap_action:
-        action: perform-action
-        perform_action: media_player.select_source
-        target:
-          entity_id: media_player.marantz
-        data:
-          source: CBL/SAT
-      state:
-      - operator: template
-        value: '[[[ return entity.attributes.source === ''CBL/SAT''; ]]]'
-        styles:
-          card:
-          - background-color: var(--primary-color)
-          - color: var(--text-primary-color)
-      styles:
-        card:
-        - height: 80px
-        - padding: 8px
-        - border-radius: 14px
-        icon:
-        - width: 32px
-        name:
-        - font-size: 11px
-      grid_options:
-        columns: 4
-    - type: custom:button-card
-      entity: media_player.marantz
-      name: Son TV
-      icon: mdi:television-classic
-      tap_action:
-        action: perform-action
-        perform_action: media_player.select_source
-        target:
-          entity_id: media_player.marantz
-        data:
-          source: TV AUDIO
-      state:
-      - operator: template
-        value: '[[[ return entity.attributes.source === ''TV AUDIO''; ]]]'
-        styles:
-          card:
-          - background-color: var(--primary-color)
-          - color: var(--text-primary-color)
-      styles:
-        card:
-        - height: 80px
-        - padding: 8px
-        - border-radius: 14px
-        icon:
-        - width: 32px
-        name:
-        - font-size: 11px
-      grid_options:
-        columns: 4
-    - type: custom:button-card
-      entity: media_player.marantz
-      name: Radio Internet
-      icon: mdi:radio
-      tap_action:
-        action: perform-action
-        perform_action: media_player.select_source
-        target:
-          entity_id: media_player.marantz
-        data:
-          source: Internet Radio
-      state:
-      - operator: template
-        value: '[[[ return entity.attributes.source === ''Internet Radio''; ]]]'
-        styles:
-          card:
-          - background-color: var(--primary-color)
-          - color: var(--text-primary-color)
-      styles:
-        card:
-        - height: 80px
-        - padding: 8px
-        - border-radius: 14px
-        icon:
-        - width: 32px
-        name:
-        - font-size: 11px
-      grid_options:
-        columns: 4
-    - type: media-control
-      entity: media_player.apple_tv_salon
-      grid_options:
-        columns: 12
-    - type: button
-      name: Menu
-      icon: mdi:arrow-u-left-top
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: remote.send_command
-        target:
-          entity_id: remote.apple_tv_salon
-        data:
-          command: menu
-      grid_options:
-        columns: 4
-    - type: button
-      name: Haut
-      icon: mdi:chevron-up
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: remote.send_command
-        target:
-          entity_id: remote.apple_tv_salon
-        data:
-          command: up
-      grid_options:
-        columns: 4
-    - type: button
-      name: Accueil
-      icon: mdi:home
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: remote.send_command
-        target:
-          entity_id: remote.apple_tv_salon
-        data:
-          command: home
-      grid_options:
-        columns: 4
-    - type: button
-      name: Gauche
-      icon: mdi:chevron-left
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: remote.send_command
-        target:
-          entity_id: remote.apple_tv_salon
-        data:
-          command: left
-      grid_options:
-        columns: 4
-    - type: button
-      name: OK
-      icon: mdi:circle-medium
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: remote.send_command
-        target:
-          entity_id: remote.apple_tv_salon
-        data:
-          command: select
-      grid_options:
-        columns: 4
-    - type: button
-      name: Droite
-      icon: mdi:chevron-right
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: remote.send_command
-        target:
-          entity_id: remote.apple_tv_salon
-        data:
-          command: right
-      grid_options:
-        columns: 4
-    - type: button
-      name: Lecture
-      icon: mdi:play-pause
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: remote.send_command
-        target:
-          entity_id: remote.apple_tv_salon
-        data:
-          command: play_pause
-      grid_options:
-        columns: 4
-    - type: button
-      name: Bas
-      icon: mdi:chevron-down
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: remote.send_command
-        target:
-          entity_id: remote.apple_tv_salon
-        data:
-          command: down
-      grid_options:
-        columns: 4
-    - type: button
-      name: Recul 10 s
-      icon: mdi:rewind-10
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: remote.send_command
-        target:
-          entity_id: remote.apple_tv_salon
-        data:
-          command: skip_backward
-      grid_options:
-        columns: 4
+        columns: 24
     - type: media-control
       entity: media_player.tv_samsung_led40
       grid_options:
-        columns: 12
+        columns: 24
   - type: grid
-    column_span: 2
+    column_span: 4
     cards:
     - type: heading
       heading: Eversolo
       icon: mdi:speaker
-    - type: media-control
-      entity: media_player.eversolo_dmp_a6
+    - type: vertical-stack
+      cards:
+      - type: media-control
+        entity: media_player.eversolo_dmp_a6
+      - type: horizontal-stack
+        cards:
+        - show_name: true
+          show_icon: true
+          type: button
+          name: Volume −
+          icon: mdi:volume-minus
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: media_player.volume_down
+            target:
+              entity_id: media_player.eversolo_dmp_a6
+          hold_action:
+            action: none
+        - type: custom:button-card
+          entity: media_player.eversolo_dmp_a6
+          show_name: true
+          show_icon: true
+          name: '[[[ return entity.attributes.volume_level == null ? ''Volume'' : Math.round(entity.attributes.volume_level
+            * 100) + '' %''; ]]]'
+          icon: '[[[ return entity.attributes.is_volume_muted ? ''mdi:volume-off'' : ''mdi:volume-high''; ]]]'
+          tap_action:
+            action: perform-action
+            perform_action: media_player.volume_mute
+            target:
+              entity_id: media_player.eversolo_dmp_a6
+            data:
+              is_volume_muted: '[[[ return !entity.attributes.is_volume_muted; ]]]'
+          hold_action:
+            action: none
+        - show_name: true
+          show_icon: true
+          type: button
+          name: Volume +
+          icon: mdi:volume-plus
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: media_player.volume_up
+            target:
+              entity_id: media_player.eversolo_dmp_a6
+          hold_action:
+            action: none
+      - type: horizontal-stack
+        cards:
+        - type: custom:button-card
+          entity: media_player.eversolo_dmp_a6
+          name: Lecteur interne
+          icon: mdi:disc-player
+          tap_action:
+            action: perform-action
+            perform_action: media_player.select_source
+            target:
+              entity_id: media_player.eversolo_dmp_a6
+            data:
+              source: Lecteur interne
+          state:
+          - operator: template
+            value: '[[[ return entity.attributes.source === ''Lecteur interne''; ]]]'
+            styles:
+              card:
+              - background-color: var(--primary-color)
+              - color: var(--text-primary-color)
+          styles:
+            card:
+            - height: 80px
+            - padding: 8px
+            - border-radius: 14px
+            icon:
+            - width: 32px
+            name:
+            - font-size: 11px
+        - type: custom:button-card
+          entity: media_player.eversolo_dmp_a6
+          name: Bluetooth
+          icon: mdi:bluetooth-audio
+          tap_action:
+            action: perform-action
+            perform_action: media_player.select_source
+            target:
+              entity_id: media_player.eversolo_dmp_a6
+            data:
+              source: Entrée Bluetooth
+          state:
+          - operator: template
+            value: '[[[ return entity.attributes.source === ''Entrée Bluetooth''; ]]]'
+            styles:
+              card:
+              - background-color: var(--primary-color)
+              - color: var(--text-primary-color)
+          styles:
+            card:
+            - height: 80px
+            - padding: 8px
+            - border-radius: 14px
+            icon:
+            - width: 32px
+            name:
+            - font-size: 11px
+        - type: custom:button-card
+          entity: media_player.eversolo_dmp_a6
+          name: USB-B
+          icon: mdi:usb-port
+          tap_action:
+            action: perform-action
+            perform_action: media_player.select_source
+            target:
+              entity_id: media_player.eversolo_dmp_a6
+            data:
+              source: Entrée USB-B
+          state:
+          - operator: template
+            value: '[[[ return entity.attributes.source === ''Entrée USB-B''; ]]]'
+            styles:
+              card:
+              - background-color: var(--primary-color)
+              - color: var(--text-primary-color)
+          styles:
+            card:
+            - height: 80px
+            - padding: 8px
+            - border-radius: 14px
+            icon:
+            - width: 32px
+            name:
+            - font-size: 11px
+        - type: custom:button-card
+          entity: media_player.eversolo_dmp_a6
+          name: TuneIn
+          icon: mdi:radio
+          tap_action:
+            action: perform-action
+            perform_action: media_player.select_source
+            target:
+              entity_id: media_player.eversolo_dmp_a6
+            data:
+              source: TuneIn Radio
+          state:
+          - operator: template
+            value: '[[[ return entity.attributes.source === ''TuneIn Radio''; ]]]'
+            styles:
+              card:
+              - background-color: var(--primary-color)
+              - color: var(--text-primary-color)
+          styles:
+            card:
+            - height: 80px
+            - padding: 8px
+            - border-radius: 14px
+            icon:
+            - width: 32px
+            name:
+            - font-size: 11px
       grid_options:
-        columns: 12
-    - show_name: true
-      show_icon: true
-      type: button
-      name: Volume −
-      icon: mdi:volume-minus
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: media_player.volume_down
-        target:
-          entity_id: media_player.eversolo_dmp_a6
-      hold_action:
-        action: none
-      grid_options:
-        columns: 4
-    - type: custom:button-card
-      entity: media_player.eversolo_dmp_a6
-      show_name: true
-      show_icon: true
-      name: '[[[ return entity.attributes.volume_level == null ? ''Volume'' : Math.round(entity.attributes.volume_level
-        * 100) + '' %''; ]]]'
-      icon: '[[[ return entity.attributes.is_volume_muted ? ''mdi:volume-off'' : ''mdi:volume-high''; ]]]'
-      tap_action:
-        action: perform-action
-        perform_action: media_player.volume_mute
-        target:
-          entity_id: media_player.eversolo_dmp_a6
-        data:
-          is_volume_muted: '[[[ return !entity.attributes.is_volume_muted; ]]]'
-      hold_action:
-        action: none
-      grid_options:
-        columns: 4
-    - show_name: true
-      show_icon: true
-      type: button
-      name: Volume +
-      icon: mdi:volume-plus
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: media_player.volume_up
-        target:
-          entity_id: media_player.eversolo_dmp_a6
-      hold_action:
-        action: none
-      grid_options:
-        columns: 4
-    - type: heading
-      heading: Entrées
-      heading_style: subtitle
-      icon: mdi:import
-    - type: custom:button-card
-      entity: media_player.eversolo_dmp_a6
-      name: Lecteur interne
-      icon: mdi:disc-player
-      tap_action:
-        action: perform-action
-        perform_action: media_player.select_source
-        target:
-          entity_id: media_player.eversolo_dmp_a6
-        data:
-          source: Lecteur interne
-      state:
-      - operator: template
-        value: '[[[ return entity.attributes.source === ''Lecteur interne''; ]]]'
-        styles:
-          card:
-          - background-color: var(--primary-color)
-          - color: var(--text-primary-color)
-      styles:
-        card:
-        - height: 80px
-        - padding: 8px
-        - border-radius: 14px
-        icon:
-        - width: 32px
-        name:
-        - font-size: 11px
-      grid_options:
-        columns: 3
-    - type: custom:button-card
-      entity: media_player.eversolo_dmp_a6
-      name: Bluetooth
-      icon: mdi:bluetooth-audio
-      tap_action:
-        action: perform-action
-        perform_action: media_player.select_source
-        target:
-          entity_id: media_player.eversolo_dmp_a6
-        data:
-          source: Entrée Bluetooth
-      state:
-      - operator: template
-        value: '[[[ return entity.attributes.source === ''Entrée Bluetooth''; ]]]'
-        styles:
-          card:
-          - background-color: var(--primary-color)
-          - color: var(--text-primary-color)
-      styles:
-        card:
-        - height: 80px
-        - padding: 8px
-        - border-radius: 14px
-        icon:
-        - width: 32px
-        name:
-        - font-size: 11px
-      grid_options:
-        columns: 3
-    - type: custom:button-card
-      entity: media_player.eversolo_dmp_a6
-      name: USB-B
-      icon: mdi:usb-port
-      tap_action:
-        action: perform-action
-        perform_action: media_player.select_source
-        target:
-          entity_id: media_player.eversolo_dmp_a6
-        data:
-          source: Entrée USB-B
-      state:
-      - operator: template
-        value: '[[[ return entity.attributes.source === ''Entrée USB-B''; ]]]'
-        styles:
-          card:
-          - background-color: var(--primary-color)
-          - color: var(--text-primary-color)
-      styles:
-        card:
-        - height: 80px
-        - padding: 8px
-        - border-radius: 14px
-        icon:
-        - width: 32px
-        name:
-        - font-size: 11px
-      grid_options:
-        columns: 3
-    - type: custom:button-card
-      entity: media_player.eversolo_dmp_a6
-      name: TuneIn
-      icon: mdi:radio
-      tap_action:
-        action: perform-action
-        perform_action: media_player.select_source
-        target:
-          entity_id: media_player.eversolo_dmp_a6
-        data:
-          source: TuneIn Radio
-      state:
-      - operator: template
-        value: '[[[ return entity.attributes.source === ''TuneIn Radio''; ]]]'
-        styles:
-          card:
-          - background-color: var(--primary-color)
-          - color: var(--text-primary-color)
-      styles:
-        card:
-        - height: 80px
-        - padding: 8px
-        - border-radius: 14px
-        icon:
-        - width: 32px
-        name:
-        - font-size: 11px
-      grid_options:
-        columns: 3
+        columns: 24
 - title: Radios
   path: radios
   icon: mdi:radio
   type: sections
   max_columns: 4
-  badges: *id001
+  badges: *id002
   sections:
   - type: grid
     column_span: 4
@@ -3462,7 +3440,7 @@ views:
   icon: mdi:thermometer-lines
   type: sections
   max_columns: 4
-  badges: *id001
+  badges: *id002
   sections:
   - type: grid
     column_span: 4
@@ -3584,7 +3562,7 @@ views:
   icon: mdi:lightning-bolt
   type: sections
   max_columns: 4
-  badges: *id001
+  badges: *id002
   sections:
   - type: grid
     column_span: 4
