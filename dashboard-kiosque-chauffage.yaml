@@ -6531,14 +6531,19 @@ views:
       cards:
       - type: horizontal-stack
         cards:
-        - type: button
-          name: ' '
-          icon: mdi:blank
+        - type: custom:button-card
+          show_icon: false
+          show_name: false
           show_state: false
           tap_action:
             action: none
           hold_action:
             action: none
+          styles:
+            card:
+            - background: none
+            - box-shadow: none
+            - border: none
         - type: button
           name: Haut
           icon: mdi:chevron-up
@@ -6550,14 +6555,19 @@ views:
               entity_id: button.e1_zoom_ptz_haut
           hold_action:
             action: none
-        - type: button
-          name: ' '
-          icon: mdi:blank
+        - type: custom:button-card
+          show_icon: false
+          show_name: false
           show_state: false
           tap_action:
             action: none
           hold_action:
             action: none
+          styles:
+            card:
+            - background: none
+            - box-shadow: none
+            - border: none
       - type: horizontal-stack
         cards:
         - type: button
@@ -6595,14 +6605,19 @@ views:
             action: none
       - type: horizontal-stack
         cards:
-        - type: button
-          name: ' '
-          icon: mdi:blank
+        - type: custom:button-card
+          show_icon: false
+          show_name: false
           show_state: false
           tap_action:
             action: none
           hold_action:
             action: none
+          styles:
+            card:
+            - background: none
+            - box-shadow: none
+            - border: none
         - type: button
           name: Bas
           icon: mdi:chevron-down
@@ -6614,14 +6629,19 @@ views:
               entity_id: button.e1_zoom_ptz_bas
           hold_action:
             action: none
-        - type: button
-          name: ' '
-          icon: mdi:blank
+        - type: custom:button-card
+          show_icon: false
+          show_name: false
           show_state: false
           tap_action:
             action: none
           hold_action:
             action: none
+          styles:
+            card:
+            - background: none
+            - box-shadow: none
+            - border: none
       - type: tile
         entity: select.e1_zoom_prereglage_ptz
         name: Préréglage
