@@ -8,6 +8,7 @@ kiosk_mode:
   non_admin_settings:
     kiosk: true
   admin_settings:
+    hide_header: true
     hide_sidebar: false
 button_card_templates:
   choix_lens:
