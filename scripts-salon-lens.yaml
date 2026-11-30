@@ -214,16 +214,11 @@ lancer_radio:
             source: "{{ source_eversolo }}"
     - if: "{{ cible != 'Marantz' and source_eversolo == '' }}"
       then:
-        # Reveiller l'Eversolo s'il dort (le lecteur DLNA disparait en veille).
+        # Reveiller l'Eversolo s'il dort (AP Wi-Fi + Wake-on-LAN, voir allumer_eversolo).
         - if: "{{ states('media_player.dmp_a6') in ['unavailable', 'unknown'] }}"
           then:
-            - action: media_player.turn_on
+            - action: script.allumer_eversolo
               continue_on_error: true
-              target:
-                entity_id: media_player.eversolo_dmp_a6
-            - wait_template: "{{ states('media_player.dmp_a6') not in ['unavailable', 'unknown'] }}"
-              timeout: "00:00:40"
-              continue_on_timeout: true
         - if: "{{ states('media_player.dmp_a6') in ['unavailable', 'unknown'] }}"
           then:
             - action: persistent_notification.create
@@ -286,3 +281,38 @@ arreter_radio:
                 continue_on_error: true
                 target:
                   entity_id: "{{ repeat.item }}"
+
+# -- Eversolo : AP Wi-Fi puis Wake-on-LAN --------------------------------------
+# L'Eversolo est branche en Ethernet sur un AP Wi-Fi (pont transparent vers le
+# Wi-Fi Ubiquiti), lui-meme alimente par la prise switch.hombli_smart_socket_4_socket_1.
+# Sans l'AP, le paquet Wake-on-LAN ne peut pas atteindre l'Eversolo : on allume
+# donc la prise, puis on envoie le reveil (media_player.turn_on de l'integration
+# Eversolo) toutes les 15 s jusqu'a ce que son lecteur DLNA reponde (2 min max).
+allumer_eversolo:
+  alias: "\U0001F50C Allumer l'Eversolo"
+  icon: mdi:speaker
+  mode: single
+  sequence:
+    - if: "{{ not is_state('switch.hombli_smart_socket_4_socket_1', 'on') }}"
+      then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.hombli_smart_socket_4_socket_1
+        # Laisser l'AP demarrer et rejoindre le Wi-Fi avant le premier reveil.
+        - delay: "00:00:30"
+    - repeat:
+        sequence:
+          - action: media_player.turn_on
+            continue_on_error: true
+            target:
+              entity_id: media_player.eversolo_dmp_a6
+          - wait_template: "{{ states('media_player.dmp_a6') not in ['unavailable', 'unknown'] }}"
+            timeout: "00:00:15"
+            continue_on_timeout: true
+        until: "{{ states('media_player.dmp_a6') not in ['unavailable', 'unknown'] or repeat.index >= 8 }}"
+    - if: "{{ states('media_player.dmp_a6') in ['unavailable', 'unknown'] }}"
+      then:
+        - action: persistent_notification.create
+          data:
+            title: Eversolo
+            message: "L'Eversolo ne s'est pas r\u00E9veill\u00E9 en 2 minutes (AP Wi-Fi allum\u00E9 : {{ states('switch.hombli_smart_socket_4_socket_1') }}). V\u00E9rifier que le r\u00E9veil par le r\u00E9seau (Wake-on-LAN) est activ\u00E9 dans l'Eversolo et dans son int\u00E9gration."

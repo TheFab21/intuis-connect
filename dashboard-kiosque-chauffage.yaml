@@ -8,7 +8,7 @@ kiosk_mode:
   non_admin_settings:
     kiosk: true
   admin_settings:
-    hide_sidebar: true
+    hide_sidebar: false
 button_card_templates:
   choix_lens:
     variables:
@@ -116,6 +116,13 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/radios
+      - type: button
+        name: Prises
+        icon: mdi:power-socket-eu
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/prises
       - type: button
         name: Températures
         icon: mdi:thermometer-lines
@@ -651,6 +658,13 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/radios
       - type: button
+        name: Prises
+        icon: mdi:power-socket-eu
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/prises
+      - type: button
         name: Températures
         icon: mdi:thermometer-lines
         show_state: false
@@ -867,6 +881,13 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/radios
+      - type: button
+        name: Prises
+        icon: mdi:power-socket-eu
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/prises
       - type: button
         name: Températures
         icon: mdi:thermometer-lines
@@ -1255,6 +1276,22 @@ views:
       icon: mdi:speaker
     - type: vertical-stack
       cards:
+      - type: horizontal-stack
+        cards:
+        - type: button
+          name: Allumer l'Eversolo
+          icon: mdi:power
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: script.allumer_eversolo
+          hold_action:
+            action: none
+        - type: custom:button-card
+          template: bascule_lens
+          entity: switch.hombli_smart_socket_4_socket_1
+          name: AP Wi-Fi
+          icon: mdi:access-point
       - type: media-control
         entity: media_player.eversolo_dmp_a6
       - type: horizontal-stack
@@ -1455,6 +1492,13 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/radios
+      - type: button
+        name: Prises
+        icon: mdi:power-socket-eu
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/prises
       - type: button
         name: Températures
         icon: mdi:thermometer-lines
@@ -3435,6 +3479,110 @@ views:
       entity_picture: https://cdn.onlineradiobox.com/img/l/5/58735.v12.png
       grid_options:
         columns: 6
+- title: Prises
+  path: prises
+  icon: mdi:power-socket-eu
+  type: sections
+  max_columns: 4
+  badges: *id002
+  sections:
+  - type: grid
+    column_span: 4
+    cards:
+    - type: horizontal-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: button
+        name: Chauffage
+        icon: mdi:radiator
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/chauffage
+      - type: button
+        name: Eau chaude
+        icon: mdi:water-boiler
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/eau-chaude
+      - type: button
+        name: Médias
+        icon: mdi:music
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/medias
+      - type: button
+        name: Radios
+        icon: mdi:radio
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/radios
+      - type: button
+        name: ● Prises
+        icon: mdi:power-socket-eu
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/prises
+      - type: button
+        name: Températures
+        icon: mdi:thermometer-lines
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/temperatures
+      - type: button
+        name: Énergie
+        icon: mdi:lightning-bolt
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    cards:
+    - type: heading
+      heading: Prises
+      icon: mdi:power-socket-eu
+    - type: custom:button-card
+      template: bascule_lens
+      entity: switch.prise_sapin_balcon_socket_1
+      name: Lampe bibliothèque
+      icon: mdi:floor-lamp
+      grid_options:
+        columns: 12
+    - type: custom:button-card
+      template: bascule_lens
+      entity: switch.hombli_smart_socket_3_socket_1
+      name: Sapin
+      icon: mdi:pine-tree
+      grid_options:
+        columns: 12
+    - type: custom:button-card
+      template: bascule_lens
+      entity: switch.hombli_smart_socket_5_prise
+      name: Illuminations
+      icon: mdi:string-lights
+      grid_options:
+        columns: 12
+    - type: custom:button-card
+      template: bascule_lens
+      entity: switch.prise_cheminee_socket_1
+      name: Soufflante cheminée
+      icon: mdi:fireplace
+      grid_options:
+        columns: 12
+    - type: custom:button-card
+      template: bascule_lens
+      entity: switch.hombli_smart_socket_4_socket_1
+      name: AP Wi-Fi (Eversolo)
+      icon: mdi:access-point
+      grid_options:
+        columns: 12
 - title: Températures
   path: temperatures
   icon: mdi:thermometer-lines
@@ -3477,6 +3625,13 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/radios
+      - type: button
+        name: Prises
+        icon: mdi:power-socket-eu
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/prises
       - type: button
         name: ● Températures
         icon: mdi:thermometer-lines
@@ -3599,6 +3754,13 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/radios
+      - type: button
+        name: Prises
+        icon: mdi:power-socket-eu
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/prises
       - type: button
         name: Températures
         icon: mdi:thermometer-lines
