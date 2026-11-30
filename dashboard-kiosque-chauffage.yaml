@@ -69,7 +69,7 @@ views:
   icon: mdi:radiator
   type: sections
   max_columns: 4
-  badges: &id002
+  badges:
   - type: entity
     entity: weather.forecast_home
     show_name: false
@@ -124,6 +124,20 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/prises
       - type: button
+        name: Météo
+        icon: mdi:weather-partly-cloudy
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/meteo
+      - type: button
+        name: Sécurité
+        icon: mdi:shield-home
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/securite
+      - type: button
         name: Températures
         icon: mdi:thermometer-lines
         show_state: false
@@ -137,6 +151,337 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+        state: 'on'
+    cards:
+    - type: heading
+      heading: ALERTE
+      icon: mdi:alarm-light
+    - type: button
+      name: Voir la sécurité
+      icon: mdi:shield-alert
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-chauffage/securite
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+          state: 'on'
   - type: grid
     column_span: 4
     cards:
@@ -206,7 +551,7 @@ views:
             entity_id: input_select.radiateurs_intuis_set_mode
           data:
             option: 'Off'
-      grid_options: &id001
+      grid_options:
         columns: full
     - type: tile
       entity: input_datetime.away_until_date
@@ -285,7 +630,8 @@ views:
             entity_id: input_select.liste_des_plannings_nr
           data:
             option: 'Pas Utilisé '
-      grid_options: *id001
+      grid_options:
+        columns: full
   - type: grid
     column_span: 4
     visibility:
@@ -620,7 +966,17 @@ views:
   icon: mdi:water-boiler
   type: sections
   max_columns: 4
-  badges: *id002
+  badges:
+  - type: entity
+    entity: weather.forecast_home
+    show_name: false
+  - type: entity
+    entity: sensor.mode_maison
+    show_name: false
+  - type: entity
+    entity: sensor.consomation_totale_chauffage_2
+    name: Chauffage
+    show_name: true
   sections:
   - type: grid
     column_span: 4
@@ -665,6 +1021,20 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/prises
       - type: button
+        name: Météo
+        icon: mdi:weather-partly-cloudy
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/meteo
+      - type: button
+        name: Sécurité
+        icon: mdi:shield-home
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/securite
+      - type: button
         name: Températures
         icon: mdi:thermometer-lines
         show_state: false
@@ -678,6 +1048,337 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+        state: 'on'
+    cards:
+    - type: heading
+      heading: ALERTE
+      icon: mdi:alarm-light
+    - type: button
+      name: Voir la sécurité
+      icon: mdi:shield-alert
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-chauffage/securite
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+          state: 'on'
   - type: grid
     column_span: 2
     cards:
@@ -798,32 +1499,38 @@ views:
       icon: mdi:bacteria-outline
       grid_options:
         columns: 6
-      tap_action: &id003
+      tap_action:
         action: more-info
-      icon_tap_action: &id004
+      icon_tap_action:
         action: none
     - type: tile
       entity: input_datetime.chauffe_eau_off_at
       name: Fin de cycle prévue
       grid_options:
         columns: 6
-      tap_action: *id003
-      icon_tap_action: *id004
+      tap_action:
+        action: more-info
+      icon_tap_action:
+        action: none
     - type: tile
       entity: input_datetime.chauffe_eau_eau_chaude_le
       name: Dernière eau ≥ 40 °C
       grid_options:
         columns: 6
-      tap_action: *id003
-      icon_tap_action: *id004
+      tap_action:
+        action: more-info
+      icon_tap_action:
+        action: none
     - type: tile
       entity: switch.compteur_switch_chauffe_eau
       name: Relais (lecture seule)
       icon: mdi:flash
       grid_options:
         columns: 6
-      tap_action: *id003
-      icon_tap_action: *id004
+      tap_action:
+        action: more-info
+      icon_tap_action:
+        action: none
   - type: grid
     column_span: 4
     cards:
@@ -844,7 +1551,17 @@ views:
   icon: mdi:music
   type: sections
   max_columns: 4
-  badges: *id002
+  badges:
+  - type: entity
+    entity: weather.forecast_home
+    show_name: false
+  - type: entity
+    entity: sensor.mode_maison
+    show_name: false
+  - type: entity
+    entity: sensor.consomation_totale_chauffage_2
+    name: Chauffage
+    show_name: true
   sections:
   - type: grid
     column_span: 4
@@ -889,6 +1606,20 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/prises
       - type: button
+        name: Météo
+        icon: mdi:weather-partly-cloudy
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/meteo
+      - type: button
+        name: Sécurité
+        icon: mdi:shield-home
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/securite
+      - type: button
         name: Températures
         icon: mdi:thermometer-lines
         show_state: false
@@ -902,6 +1633,337 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+        state: 'on'
+    cards:
+    - type: heading
+      heading: ALERTE
+      icon: mdi:alarm-light
+    - type: button
+      name: Voir la sécurité
+      icon: mdi:shield-alert
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-chauffage/securite
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+          state: 'on'
   - type: grid
     column_span: 4
     cards:
@@ -1000,7 +2062,8 @@ views:
           - color: var(--primary-color)
           name:
           - font-size: 14px
-      grid_options: *id001
+      grid_options:
+        columns: full
     - type: vertical-stack
       cards:
       - type: media-control
@@ -1455,7 +2518,17 @@ views:
   icon: mdi:radio
   type: sections
   max_columns: 4
-  badges: *id002
+  badges:
+  - type: entity
+    entity: weather.forecast_home
+    show_name: false
+  - type: entity
+    entity: sensor.mode_maison
+    show_name: false
+  - type: entity
+    entity: sensor.consomation_totale_chauffage_2
+    name: Chauffage
+    show_name: true
   sections:
   - type: grid
     column_span: 4
@@ -1500,6 +2573,20 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/prises
       - type: button
+        name: Météo
+        icon: mdi:weather-partly-cloudy
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/meteo
+      - type: button
+        name: Sécurité
+        icon: mdi:shield-home
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/securite
+      - type: button
         name: Températures
         icon: mdi:thermometer-lines
         show_state: false
@@ -1513,6 +2600,337 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+        state: 'on'
+    cards:
+    - type: heading
+      heading: ALERTE
+      icon: mdi:alarm-light
+    - type: button
+      name: Voir la sécurité
+      icon: mdi:shield-alert
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-chauffage/securite
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+          state: 'on'
   - type: grid
     column_span: 4
     cards:
@@ -3484,7 +4902,17 @@ views:
   icon: mdi:power-socket-eu
   type: sections
   max_columns: 4
-  badges: *id002
+  badges:
+  - type: entity
+    entity: weather.forecast_home
+    show_name: false
+  - type: entity
+    entity: sensor.mode_maison
+    show_name: false
+  - type: entity
+    entity: sensor.consomation_totale_chauffage_2
+    name: Chauffage
+    show_name: true
   sections:
   - type: grid
     column_span: 4
@@ -3529,6 +4957,20 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/prises
       - type: button
+        name: Météo
+        icon: mdi:weather-partly-cloudy
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/meteo
+      - type: button
+        name: Sécurité
+        icon: mdi:shield-home
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/securite
+      - type: button
         name: Températures
         icon: mdi:thermometer-lines
         show_state: false
@@ -3542,6 +4984,337 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+        state: 'on'
+    cards:
+    - type: heading
+      heading: ALERTE
+      icon: mdi:alarm-light
+    - type: button
+      name: Voir la sécurité
+      icon: mdi:shield-alert
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-chauffage/securite
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+          state: 'on'
   - type: grid
     column_span: 4
     cards:
@@ -3583,12 +5356,22 @@ views:
       icon: mdi:access-point
       grid_options:
         columns: 12
-- title: Températures
-  path: temperatures
-  icon: mdi:thermometer-lines
+- title: Météo
+  path: meteo
+  icon: mdi:weather-partly-cloudy
   type: sections
   max_columns: 4
-  badges: *id002
+  badges:
+  - type: entity
+    entity: weather.forecast_home
+    show_name: false
+  - type: entity
+    entity: sensor.mode_maison
+    show_name: false
+  - type: entity
+    entity: sensor.consomation_totale_chauffage_2
+    name: Chauffage
+    show_name: true
   sections:
   - type: grid
     column_span: 4
@@ -3633,6 +5416,1354 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/prises
       - type: button
+        name: ● Météo
+        icon: mdi:weather-partly-cloudy
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/meteo
+      - type: button
+        name: Sécurité
+        icon: mdi:shield-home
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/securite
+      - type: button
+        name: Températures
+        icon: mdi:thermometer-lines
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/temperatures
+      - type: button
+        name: Énergie
+        icon: mdi:lightning-bolt
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+        state: 'on'
+    cards:
+    - type: heading
+      heading: ALERTE
+      icon: mdi:alarm-light
+    - type: button
+      name: Voir la sécurité
+      icon: mdi:shield-alert
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-chauffage/securite
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+          state: 'on'
+  - type: grid
+    column_span: 4
+    cards:
+    - type: heading
+      heading: Prévisions
+      icon: mdi:weather-partly-cloudy
+    - type: weather-forecast
+      entity: weather.forecast_home
+      show_current: true
+      show_forecast: true
+      forecast_type: daily
+      forecast_slots: 7
+      grid_options:
+        columns: 24
+    - type: weather-forecast
+      entity: weather.forecast_home
+      show_current: false
+      show_forecast: true
+      forecast_type: hourly
+      forecast_slots: 8
+      grid_options:
+        columns: 24
+  - type: grid
+    column_span: 4
+    cards:
+    - type: heading
+      heading: Radar et cartes
+      icon: mdi:radar
+    - type: custom:weather-radar-card
+      card_title: Radar
+      map_style: Satellite
+      data_source: RainViewer-TITAN
+      show_marker: true
+      marker_icon: mdi:home
+      show_zoom: true
+      show_playback: true
+      show_recenter: true
+      show_scale: true
+      show_range: true
+      frame_count: 20
+      static_map: true
+      extra_labels: false
+      square_map: false
+      grid_options:
+        columns: 24
+        rows: 8
+    - type: iframe
+      title: Neige
+      url: https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&metricWind=km/h&zoom=10&overlay=snowAccu&product=ecmwf&level=surface&lat=LATITUDE&lon=LONGITUDE
+      grid_options:
+        columns: 24
+        rows: 8
+    - type: iframe
+      title: Vent
+      url: https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&metricWind=km/h&zoom=11&overlay=wind&product=ecmwf&level=surface&lat=LATITUDE&lon=LONGITUDE&detailLat=LATITUDE&detailLon=LONGITUDE&detail=false
+      grid_options:
+        columns: 24
+        rows: 8
+    - type: iframe
+      title: Prévisions Windy
+      url: https://embed.windy.com/embed.html?type=forecast&location=coordinates&detail=true&detailLat=LATITUDE&detailLon=LONGITUDE&metricTemp=°C&metricRain=mm&metricWind=km/h
+      grid_options:
+        columns: 24
+        rows: 6
+  - type: grid
+    column_span: 4
+    cards:
+    - type: heading
+      heading: Webcams
+      icon: mdi:webcam
+    - type: iframe
+      title: Crans-Montana — Les Violettes
+      url: https://www.skaping.com/crans-montana/les-violettes
+      grid_options:
+        columns: 24
+        rows: 8
+    - type: iframe
+      title: Clinique lucernoise
+      url: https://lhm.roundshot.com/#/
+      grid_options:
+        columns: 24
+        rows: 8
+- title: Sécurité
+  path: securite
+  icon: mdi:shield-home
+  type: sections
+  max_columns: 4
+  badges:
+  - type: entity
+    entity: weather.forecast_home
+    show_name: false
+  - type: entity
+    entity: sensor.mode_maison
+    show_name: false
+  - type: entity
+    entity: sensor.consomation_totale_chauffage_2
+    name: Chauffage
+    show_name: true
+  sections:
+  - type: grid
+    column_span: 4
+    cards:
+    - type: horizontal-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: button
+        name: Chauffage
+        icon: mdi:radiator
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/chauffage
+      - type: button
+        name: Eau chaude
+        icon: mdi:water-boiler
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/eau-chaude
+      - type: button
+        name: Médias
+        icon: mdi:music
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/medias
+      - type: button
+        name: Radios
+        icon: mdi:radio
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/radios
+      - type: button
+        name: Prises
+        icon: mdi:power-socket-eu
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/prises
+      - type: button
+        name: Météo
+        icon: mdi:weather-partly-cloudy
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/meteo
+      - type: button
+        name: ● Sécurité
+        icon: mdi:shield-home
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/securite
+      - type: button
+        name: Températures
+        icon: mdi:thermometer-lines
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/temperatures
+      - type: button
+        name: Énergie
+        icon: mdi:lightning-bolt
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+        state: 'on'
+    cards:
+    - type: heading
+      heading: ALERTE
+      icon: mdi:alarm-light
+    - type: button
+      name: Voir la sécurité
+      icon: mdi:shield-alert
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-chauffage/securite
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+          state: 'on'
+  - type: grid
+    column_span: 4
+    cards:
+    - type: heading
+      heading: Détecteurs de fumée
+      icon: mdi:smoke-detector-variant
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+  - type: grid
+    column_span: 4
+    cards:
+    - type: heading
+      heading: Détecteurs de fuite
+      icon: mdi:water-alert
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+  - type: grid
+    column_span: 4
+    cards:
+    - type: heading
+      heading: Caméra cuisine
+      icon: mdi:cctv
+    - type: picture-entity
+      entity: camera.e1_zoom_fluent
+      name: Cuisine
+      show_state: false
+      camera_view: auto
+      grid_options:
+        columns: 24
+    - type: vertical-stack
+      cards:
+      - type: horizontal-stack
+        cards:
+        - type: button
+          name: ' '
+          icon: mdi:blank
+          show_state: false
+          tap_action:
+            action: none
+          hold_action:
+            action: none
+        - type: button
+          name: Haut
+          icon: mdi:chevron-up
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.e1_zoom_ptz_haut
+          hold_action:
+            action: none
+        - type: button
+          name: ' '
+          icon: mdi:blank
+          show_state: false
+          tap_action:
+            action: none
+          hold_action:
+            action: none
+      - type: horizontal-stack
+        cards:
+        - type: button
+          name: Gauche
+          icon: mdi:chevron-left
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.e1_zoom_ptz_gauche
+          hold_action:
+            action: none
+        - type: button
+          name: Stop
+          icon: mdi:stop
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.e1_zoom_arret_ptz
+          hold_action:
+            action: none
+        - type: button
+          name: Droite
+          icon: mdi:chevron-right
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.e1_zoom_ptz_droit
+          hold_action:
+            action: none
+      - type: horizontal-stack
+        cards:
+        - type: button
+          name: ' '
+          icon: mdi:blank
+          show_state: false
+          tap_action:
+            action: none
+          hold_action:
+            action: none
+        - type: button
+          name: Bas
+          icon: mdi:chevron-down
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.e1_zoom_ptz_bas
+          hold_action:
+            action: none
+        - type: button
+          name: ' '
+          icon: mdi:blank
+          show_state: false
+          tap_action:
+            action: none
+          hold_action:
+            action: none
+      - type: tile
+        entity: select.e1_zoom_prereglage_ptz
+        name: Préréglage
+        features:
+        - type: select-options
+      - type: tile
+        entity: number.e1_zoom_zoom
+        name: Zoom
+        features:
+        - type: numeric-input
+          style: slider
+      grid_options:
+        columns: 24
+    - type: tile
+      entity: binary_sensor.e1_zoom_mouvement
+      name: Mouvement
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: switch.ds_lens_surveillance_station_home_mode
+      name: Surveillance — mode maison
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: siren.e1_zoom_sirene
+      name: Sirène caméra
+      icon: mdi:alarm-light
+      tap_action:
+        action: toggle
+        confirmation:
+          text: Déclencher / arrêter la sirène de la caméra ?
+      icon_tap_action:
+        action: toggle
+        confirmation:
+          text: Déclencher / arrêter la sirène de la caméra ?
+      grid_options:
+        columns: 12
+  - type: grid
+    column_span: 4
+    cards:
+    - type: heading
+      heading: Piles et liaison radio
+      icon: mdi:battery-alert-variant
+    - type: tile
+      entity: binary_sensor.ccu_connectivity_hmip_rf
+      name: Liaison radio Homematic
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: binary_sensor.hmip_swsd_2_feu_cave_battery
+      name: Pile fumée cave
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: Pile fuite 1
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: Pile fuite 2
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: Pile fuite 3
+      grid_options:
+        columns: 12
+- title: Températures
+  path: temperatures
+  icon: mdi:thermometer-lines
+  type: sections
+  max_columns: 4
+  badges:
+  - type: entity
+    entity: weather.forecast_home
+    show_name: false
+  - type: entity
+    entity: sensor.mode_maison
+    show_name: false
+  - type: entity
+    entity: sensor.consomation_totale_chauffage_2
+    name: Chauffage
+    show_name: true
+  sections:
+  - type: grid
+    column_span: 4
+    cards:
+    - type: horizontal-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: button
+        name: Chauffage
+        icon: mdi:radiator
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/chauffage
+      - type: button
+        name: Eau chaude
+        icon: mdi:water-boiler
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/eau-chaude
+      - type: button
+        name: Médias
+        icon: mdi:music
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/medias
+      - type: button
+        name: Radios
+        icon: mdi:radio
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/radios
+      - type: button
+        name: Prises
+        icon: mdi:power-socket-eu
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/prises
+      - type: button
+        name: Météo
+        icon: mdi:weather-partly-cloudy
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/meteo
+      - type: button
+        name: Sécurité
+        icon: mdi:shield-home
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/securite
+      - type: button
         name: ● Températures
         icon: mdi:thermometer-lines
         show_state: false
@@ -3646,6 +6777,337 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+        state: 'on'
+    cards:
+    - type: heading
+      heading: ALERTE
+      icon: mdi:alarm-light
+    - type: button
+      name: Voir la sécurité
+      icon: mdi:shield-alert
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-chauffage/securite
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+          state: 'on'
   - type: grid
     column_span: 4
     cards:
@@ -3717,7 +7179,17 @@ views:
   icon: mdi:lightning-bolt
   type: sections
   max_columns: 4
-  badges: *id002
+  badges:
+  - type: entity
+    entity: weather.forecast_home
+    show_name: false
+  - type: entity
+    entity: sensor.mode_maison
+    show_name: false
+  - type: entity
+    entity: sensor.consomation_totale_chauffage_2
+    name: Chauffage
+    show_name: true
   sections:
   - type: grid
     column_span: 4
@@ -3762,6 +7234,20 @@ views:
           action: navigate
           navigation_path: /dashboard-chauffage/prises
       - type: button
+        name: Météo
+        icon: mdi:weather-partly-cloudy
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/meteo
+      - type: button
+        name: Sécurité
+        icon: mdi:shield-home
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /dashboard-chauffage/securite
+      - type: button
         name: Températures
         icon: mdi:thermometer-lines
         show_state: false
@@ -3775,6 +7261,337 @@ views:
         tap_action:
           action: navigate
           navigation_path: /dashboard-chauffage/energie
+  - type: grid
+    column_span: 4
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+        state: 'on'
+    cards:
+    - type: heading
+      heading: ALERTE
+      icon: mdi:alarm-light
+    - type: button
+      name: Voir la sécurité
+      icon: mdi:shield-alert
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-chauffage/securite
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+      name: Cave
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_cave_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+      name: Salle à manger
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_sam_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+      name: Couloir bas
+      icon: mdi:smoke-detector-variant
+      show_state: true
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      state_display: '[[[ return entity.state === ''on'' ? ''FUMÉE DÉTECTÉE'' : (entity.state === ''off'' ? ''RAS''
+        : entity.state); ]]]'
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return entity.state === ''on'' ? ''rgba(219, 68, 55, 0.85)'' : ''var(--card-background-color)'';
+            ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return entity.state === ''on'' ? ''white'' : ''var(--success-color, #43a047)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        state:
+        - font-size: 12px
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: state
+        entity: binary_sensor.hmip_swsd_2_feu_couloir_bas_smoke_alarm
+        state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+      variables:
+        defaut: Fuite 1 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f5f_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f5f_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f5f_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+      variables:
+        defaut: Fuite 2 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f0f72_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f0f72_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f0f72_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f0f72_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f0f72_waterlevel_detected
+          state: 'on'
+    - type: custom:button-card
+      entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+      variables:
+        defaut: Fuite 3 — pièce ?
+      triggers_update:
+      - binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+      - binary_sensor.hmip_swd_0018a2698f1b6a_battery
+      name: '[[[ const r = hass.entities && hass.entities[entity.entity_id]; const d = r && hass.devices ? hass.devices[r.device_id]
+        : null; const a = (r && r.area_id) || (d && d.area_id); return (a && hass.areas && hass.areas[a]) ? hass.areas[a].name
+        : variables.defaut; ]]]'
+      icon: mdi:water-alert
+      show_state: false
+      show_label: true
+      label: '[[[ return ''Humidité : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' ? ''oui'' : ''non'')
+        + '' · Eau : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''] && states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+        === ''on'' ? ''oui'' : ''non'') + '' · Pile : '' + (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+        && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''faible'' : ''OK''); ]]]'
+      layout: icon_name_state2nd
+      tap_action:
+        action: more-info
+      styles:
+        card:
+        - height: 76px
+        - padding: 8px 14px
+        - border-radius: 16px
+        - background-color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state ===
+            ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state
+            === ''on'') ? ''rgba(219, 68, 55, 0.85)'' : (states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery'']
+            && states[''binary_sensor.hmip_swd_0018a2698f1b6a_battery''].state === ''on'' ? ''rgba(243, 156, 18,
+            0.25)'' : ''var(--card-background-color)''); ]]]'
+        icon:
+        - width: 32px
+        - color: '[[[ return (states[''binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate''].state === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected''].state
+            === ''on'' || states[''binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected''].state === ''on'')
+            ? ''white'' : ''var(--info-color, #039be5)''; ]]]'
+        name:
+        - font-size: 15px
+        - font-weight: '600'
+        - justify-self: start
+        label:
+        - font-size: 12px
+        - opacity: '0.85'
+        - justify-self: start
+      grid_options:
+        columns: 12
+      visibility:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_alarmstate
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_moisture_detected
+          state: 'on'
+        - condition: state
+          entity: binary_sensor.hmip_swd_0018a2698f1b6a_waterlevel_detected
+          state: 'on'
   - type: grid
     column_span: 4
     cards:
