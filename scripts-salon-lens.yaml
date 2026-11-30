@@ -1,5 +1,6 @@
-# A ajouter a la fin de scripts.yaml (les scripts y sont en colonne 0, comme ici).
-# Puis Outils de developpement -> YAML -> Recharger les scripts.
+# Scripts du salon et des radios (Lens). Dans l'interface : chaque script se colle
+# dans Scripts -> (script) -> Modifier en YAML, SANS la ligne d'identifiant en tete.
+# Dans scripts.yaml : a la suite des autres scripts, en colonne 0 comme ici.
 
 regarder_apple_tv:
   alias: "\u25B6 Regarder l'Apple TV"
@@ -135,37 +136,43 @@ lancer_radio:
       selector:
         text:
     url_marantz:
-      name: Adresse du flux pour le Marantz
-      description: "Facultatif. Par d\u00E9faut, url."
+      name: Adresse du flux en MP3
+      description: >-
+        Facultatif, mais recommande : sert au Marantz et au repli DLNA de
+        l'Eversolo, qui refusent tous deux l'AAC en flux continu.
       selector:
         text:
     titre:
-      name: "Titre affich\u00E9"
+      name: "Titre affiché"
       selector:
         text:
     logo:
       name: Logo de la station
-      description: "Adresse d'image (affich\u00E9e par l'Eversolo et le Marantz). Facultatif."
+      description: "Adresse d'image. Facultatif."
       selector:
         text:
   variables:
     cible: "{{ states('input_select.radio_destination') }}"
-    # true = l'Eversolo recoit lui aussi la commande UPnP directe (type "radio" +
-    # logo), ce qui aide certains lecteurs a afficher le morceau en cours. Exige
-    # eversolo_dlna_avtransport dans secrets.yaml. false = media_player.play_media.
-    eversolo_par_upnp: true
-    # Lecteur natif de l'Eversolo (logo + morceau en cours) : si la station
-    # existe dans sa radio internet (Radio perso / favoris) et figure dans la
-    # liste des sources de media_player.eversolo_dmp_a6 (fork TheFab21, PR #15),
-    # on la choisit par son nom (majuscules et espaces ignores). Sinon : DLNA.
+    image: "{{ logo if logo is defined and logo else '' }}"
+    # Flux pour tout envoi DLNA (Marantz et repli Eversolo) : MP3 de preference.
+    url_dlna: "{{ url_marantz | default(url, true) }}"
+    # Lecteur natif de l'Eversolo : si la station figure dans la liste des
+    # sources de media_player.eversolo_dmp_a6 (fork TheFab21), on la choisit par
+    # son nom et l'appareil tire le flux lui-meme -- pleine qualite, pochette et
+    # morceau en cours natifs, aucun DLNA. On accepte le nom exact ou le nom
+    # suivi d'une parenthese, l'integration suffixant le debit en cas de
+    # doublon : "RTS Option Musique (320 kbps)".
     source_eversolo: >-
       {%- set ns = namespace(s='') -%}
       {%- set cherche = (titre | default('', true)) | lower | trim -%}
       {%- for src in state_attr('media_player.eversolo_dmp_a6', 'source_list') or [] -%}
-        {%- if not ns.s and cherche and (src | lower | trim) == cherche -%}{%- set ns.s = src -%}{%- endif -%}
+        {%- set s = src | lower | trim -%}
+        {%- if not ns.s and cherche and (s == cherche or s.startswith(cherche ~ ' (')) -%}
+          {%- set ns.s = src -%}
+        {%- endif -%}
       {%- endfor -%}{{ ns.s }}
-    image: "{{ logo if logo is defined and logo else '' }}"
   sequence:
+    # -- Marantz ------------------------------------------------------------
     - if: "{{ cible in ['Marantz', 'Les deux'] }}"
       then:
         # L'ampli peut etre "unknown" (integration en defaut) : on continue.
@@ -176,9 +183,9 @@ lancer_radio:
         - wait_template: "{{ not is_state('media_player.marantz', 'off') }}"
           timeout: "00:00:20"
           continue_on_timeout: true
-        # Le lecteur reseau de l'ampli doit repondre avant qu'on lui parle. En veille
-        # profonde (reglage "Controle reseau" sur Arret), le NR1603 coupe son
-        # reseau : ni Home Assistant ni la commande UPnP ne peuvent l'atteindre.
+        # Le lecteur reseau de l'ampli doit repondre avant qu'on lui parle. En
+        # veille profonde (reglage "Controle reseau" sur Arret), le NR1603 coupe
+        # son reseau et devient injoignable.
         - wait_template: "{{ states('media_player.marantz_2') not in ['unavailable', 'unknown'] }}"
           timeout: "00:00:30"
           continue_on_timeout: true
@@ -187,23 +194,42 @@ lancer_radio:
             - action: persistent_notification.create
               data:
                 title: Radio sur le Marantz
-                message: "Le Marantz ne r\u00E9pond pas sur le r\u00E9seau (lecteur DLNA indisponible) : la station {{ titre | default(url, true) }} n'a pas pu \u00EAtre lanc\u00E9e. Sur l'ampli : R\u00E9glages > R\u00E9seau > Contr\u00F4le r\u00E9seau = Marche, pour qu'il reste joignable en veille."
+                message: >-
+                  Le Marantz ne répond pas sur le réseau (lecteur DLNA
+                  indisponible) : la station {{ titre | default(url, true) }}
+                  n'a pas pu être lancée. Sur l'ampli : Réglages
+                  > Réseau > Contrôle réseau = Marche, pour qu'il
+                  reste joignable en veille.
           else:
-            # Chemin qui fonctionne (verifie) : play_media de Home Assistant sur le
-            # lecteur DLNA de l'ampli, avec un flux MP3 (son lecteur DLNA ne decode
-            # pas l'AAC en flux continu).
             - action: media_player.play_media
               target:
                 entity_id: media_player.marantz_2
               data:
                 media_content_type: music
-                media_content_id: "{{ url_marantz | default(url, true) }}"
-                # L'ampli remplace le titre par l'artiste et la chanson diffuses
-                # par la radio : le nom de la station passe aussi en "album".
+                media_content_id: "{{ url_dlna }}"
+                # L'ampli remplace le titre par l'artiste et la chanson
+                # diffuses : le nom de la station passe aussi en "album".
                 extra:
                   title: "{{ titre | default(url, true) }}"
                   metadata:
                     albumName: "{{ titre | default(url, true) }}"
+    # -- Eversolo : le réveiller s'il dort (prise de l'AP Wi-Fi + Wake-on-LAN) --
+    # Endormi, il ne publie ni son lecteur DLNA ni sa liste de stations : on le
+    # réveille (script.allumer_eversolo), puis on relit sa liste pour pouvoir
+    # prendre le chemin natif si la station y figure.
+    - if: "{{ cible != 'Marantz' and (states('media_player.dmp_a6') in ['unavailable', 'unknown'] or states('media_player.eversolo_dmp_a6') in ['off', 'unavailable', 'unknown']) }}"
+      then:
+        - action: script.allumer_eversolo
+          continue_on_error: true
+        - variables:
+            source_eversolo: >-
+              {%- set ns = namespace(s='') -%} {%- set cherche = (titre | default('', true)) | lower | trim -%} {%- for src in state_attr('media_player.eversolo_dmp_a6', 'source_list') or [] -%}
+                {%- set s = src | lower | trim -%}
+                {%- if not ns.s and cherche and (s == cherche or s.startswith(cherche ~ ' (')) -%}
+                  {%- set ns.s = src -%}
+                {%- endif -%}
+              {%- endfor -%}{{ ns.s }}
+    # -- Eversolo, chemin natif : la station est dans la file de l'appareil --
     - if: "{{ cible != 'Marantz' and source_eversolo != '' }}"
       then:
         - action: media_player.select_source
@@ -212,51 +238,20 @@ lancer_radio:
             entity_id: media_player.eversolo_dmp_a6
           data:
             source: "{{ source_eversolo }}"
+    # -- Eversolo, repli DLNA : station absente de la file -------------------
     - if: "{{ cible != 'Marantz' and source_eversolo == '' }}"
       then:
-        # Reveiller l'Eversolo s'il dort (AP Wi-Fi + Wake-on-LAN, voir allumer_eversolo).
-        - if: "{{ states('media_player.dmp_a6') in ['unavailable', 'unknown'] }}"
-          then:
-            - action: script.allumer_eversolo
-              continue_on_error: true
-        - if: "{{ states('media_player.dmp_a6') in ['unavailable', 'unknown'] }}"
-          then:
-            - action: persistent_notification.create
-              data:
-                title: Radio sur l'Eversolo
-                message: "L'Eversolo ne r\u00E9pond pas sur le r\u00E9seau : la station {{ titre | default(url, true) }} n'a pas pu \u00EAtre lanc\u00E9e."
-          else:
-            # 1) Commande UPnP directe ("station" + logo), si activee.
-            - if: "{{ eversolo_par_upnp }}"
-              then:
-                - action: rest_command.eversolo_dlna_uri
-                  continue_on_error: true
-                  response_variable: reponse_eversolo
-                  data:
-                    url: "{{ url }}"
-                    titre: "{{ titre | default(url, true) }}"
-                    logo: "{{ image }}"
-                    mime: "*"
-                - if: "{{ reponse_eversolo is defined and reponse_eversolo.status | int(0) == 200 }}"
-                  then:
-                    - action: rest_command.eversolo_dlna_play
-                      continue_on_error: true
-            # 2) Sinon, ou si la commande directe a echoue (port change apres un
-            #    redemarrage de l'Eversolo...), play_media : Home Assistant connait
-            #    toujours la bonne adresse.
-            - if: "{{ not eversolo_par_upnp or reponse_eversolo is not defined or reponse_eversolo.status | int(0) != 200 }}"
-              then:
-                - action: media_player.play_media
-                  continue_on_error: true
-                  target:
-                    entity_id: media_player.dmp_a6
-                  data:
-                    media_content_type: music
-                    media_content_id: "{{ url }}"
-                    extra: >-
-                      {{ {'title': titre | default(url, true),
-                          'metadata': {'albumName': titre | default(url, true)}}
-                         | combine({'thumb': image} if image else {}) }}
+        - action: media_player.play_media
+          continue_on_error: true
+          target:
+            entity_id: media_player.dmp_a6
+          data:
+            media_content_type: music
+            media_content_id: "{{ url_dlna }}"
+            extra: >-
+              {{ {'title': titre | default(url, true),
+                  'metadata': {'albumName': titre | default(url, true)}}
+                 | combine({'thumb': image} if image else {}) }}
 
 arreter_radio:
   alias: "\u23F9 Arr\u00EAter la radio"
@@ -282,37 +277,34 @@ arreter_radio:
                 target:
                   entity_id: "{{ repeat.item }}"
 
-# -- Eversolo : AP Wi-Fi puis Wake-on-LAN --------------------------------------
-# L'Eversolo est branche en Ethernet sur un AP Wi-Fi (pont transparent vers le
-# Wi-Fi Ubiquiti), lui-meme alimente par la prise switch.hombli_smart_socket_4_socket_1.
-# Sans l'AP, le paquet Wake-on-LAN ne peut pas atteindre l'Eversolo : on allume
-# donc la prise, puis on envoie le reveil (media_player.turn_on de l'integration
-# Eversolo) toutes les 15 s jusqu'a ce que son lecteur DLNA reponde (2 min max).
+# -- Eversolo : AP Wi-Fi puis Wake-on-LAN ---------------------------------------
+# Identifiant attendu : script.allumer_eversolo (nom "Allumer Eversolo" a la creation).
 allumer_eversolo:
-  alias: "\U0001F50C Allumer l'Eversolo"
+  alias: Allumer Eversolo
+  description: Allume la prise de l'AP Wi-Fi (sur lequel l'Eversolo est branché), puis réveille l'Eversolo par Wake-on-LAN jusqu'à ce qu'il réponde (2 min max).
   icon: mdi:speaker
   mode: single
   sequence:
-    - if: "{{ not is_state('switch.hombli_smart_socket_4_socket_1', 'on') }}"
-      then:
-        - action: switch.turn_on
-          target:
-            entity_id: switch.hombli_smart_socket_4_socket_1
-        # Laisser l'AP demarrer et rejoindre le Wi-Fi avant le premier reveil.
-        - delay: "00:00:30"
-    - repeat:
-        sequence:
-          - action: media_player.turn_on
-            continue_on_error: true
-            target:
-              entity_id: media_player.eversolo_dmp_a6
-          - wait_template: "{{ states('media_player.dmp_a6') not in ['unavailable', 'unknown'] }}"
-            timeout: "00:00:15"
-            continue_on_timeout: true
-        until: "{{ states('media_player.dmp_a6') not in ['unavailable', 'unknown'] or repeat.index >= 8 }}"
-    - if: "{{ states('media_player.dmp_a6') in ['unavailable', 'unknown'] }}"
-      then:
-        - action: persistent_notification.create
-          data:
-            title: Eversolo
-            message: "L'Eversolo ne s'est pas r\u00E9veill\u00E9 en 2 minutes (AP Wi-Fi allum\u00E9 : {{ states('switch.hombli_smart_socket_4_socket_1') }}). V\u00E9rifier que le r\u00E9veil par le r\u00E9seau (Wake-on-LAN) est activ\u00E9 dans l'Eversolo et dans son int\u00E9gration."
+  - if: '{{ not is_state(''switch.hombli_smart_socket_4_socket_1'', ''on'') }}'
+    then:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.hombli_smart_socket_4_socket_1
+    - delay: 00:00:30
+  - repeat:
+      sequence:
+      - action: media_player.turn_on
+        continue_on_error: true
+        target:
+          entity_id: media_player.eversolo_dmp_a6
+      - wait_template: '{{ states(''media_player.dmp_a6'') not in [''unavailable'', ''unknown''] }}'
+        timeout: 00:00:15
+        continue_on_timeout: true
+      until: '{{ states(''media_player.dmp_a6'') not in [''unavailable'', ''unknown''] or repeat.index >= 8 }}'
+  - if: '{{ states(''media_player.dmp_a6'') in [''unavailable'', ''unknown''] }}'
+    then:
+    - action: persistent_notification.create
+      data:
+        title: Eversolo
+        message: 'L''Eversolo ne s''est pas réveillé en 2 minutes (AP Wi-Fi : {{ states(''switch.hombli_smart_socket_4_socket_1'') }}). Vérifier le réveil par le réseau (Wake-on-LAN) dans l''Eversolo et dans
+          son intégration.'
